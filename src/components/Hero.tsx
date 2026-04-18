@@ -1,12 +1,19 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, ArrowRight, Download } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Github,
+  Linkedin,
+  Mail,
+  ArrowRight,
+  Download,
+  ArrowDown,
+} from "lucide-react";
 
 const roles = [
   "Full Stack Java Developer",
   "React Developer",
   "Spring Boot Developer",
-  "Backend Engineer"
+  "Backend Engineer",
 ];
 
 const Typewriter = () => {
@@ -55,10 +62,21 @@ const Hero = () => {
   const scrollTo = (id: string) =>
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const onScroll = () => {
+      const heroHeight =
+        document.getElementById("home")?.offsetHeight || window.innerHeight;
+      setVisible(window.scrollY < heroHeight * 0.8);
+    };
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center pt-16"
+      className=" relative min-h-screen flex items-center justify-center pt-16"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <motion.p
@@ -142,6 +160,29 @@ const Hero = () => {
           ))}
         </motion.div>
       </div>
+      {/* Thin floating down arrow  */}
+      <AnimatePresence>
+        {visible && (
+          <motion.button
+            onClick={() => scrollTo("about")}
+            aria-label="Scroll to About"
+            initial={{ opacity: 0 }}
+            animate={{
+              opacity: [0.4, 1, 0.4],
+              y: [0, 8, 0],
+            }}
+            exit={{ opacity: 0 }}
+            transition={{
+              duration: 1.8,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          >
+            <ArrowDown size={24} strokeWidth={1.5} />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </section>
   );
 };
