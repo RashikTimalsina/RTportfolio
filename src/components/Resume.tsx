@@ -48,7 +48,7 @@ const ResumeContent = ({ className = "" }: { className?: string }) => {
       src={RESUME_IMAGE}
       alt="Rashik Timalsina Resume"
       className={`w-full rounded-xl border border-border shadow-md object-contain ${className}`}
-      onError={() => setImgError(true)} 
+      onError={() => setImgError(true)}
     />
   );
 };
@@ -68,10 +68,7 @@ const Resume = () => {
   }, [open]);
 
   return (
-    <section
-      id="resume"
-      className="min-h-screen flex items-center "
-    >
+    <section id="resume" className="min-h-screen flex items-center ">
       <div className="max-w-3xl mx-auto w-full section-padding">
         {/* Section heading */}
         <motion.div
