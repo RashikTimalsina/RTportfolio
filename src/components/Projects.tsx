@@ -6,7 +6,7 @@ const projects = [
     title: "RTStore ",
     description:
       "A full-stack e-commerce application with cart, payments, and admin dashboard.",
-    tech: ["React", "Spring Boot", "PostgreSQL", "Stripe"],
+    tech: ["React", "Spring Boot", "MySQL", "Stripe"],
     gradient: "from-blue-500 to-purple-500",
     github: "https://github.com/RashikTimalsina/RTStore",
     demo: "#", // ← replace with live URL or remove
@@ -15,18 +15,18 @@ const projects = [
     title: "Expense Tracker",
     description:
       "A personal finance app to track expenses, set budgets, and visualize spending.",
-    tech: ["Java", "Spring Boot", "MySQL", "JWT"],
+    tech: ["React", "Java", "Spring Boot", "MySQL", "JWT"],
     gradient: "from-orange-500 to-red-500",
     github: "https://github.com/RashikTimalsina/expense-tracker",
     demo: "#",
   },
   {
-    title: "Weather Dashboard",
+    title: "Chat Application",
     description:
-      "Live weather app with forecasts, maps, and beautiful data visualization.",
-    tech: ["JavaScript", "OpenWeather", "Chart.js"],
+      "Real-time messaging app with rooms, file sharing, and typing indicators.",
+    tech: ["React", "Spring Boot", "MongoDB", "Redis"],
     gradient: "from-cyan-500 to-blue-500",
-    github: "https://github.com/RashikTimalsina/WeatherApp",
+    github: "https://github.com/RashikTimalsina/chat-api",
     demo: "#",
   },
   {
@@ -48,12 +48,12 @@ const projects = [
     demo: "#",
   },
   {
-    title: "Chat Application",
+    title: "Weather API",
     description:
-      "Real-time messaging app with rooms, file sharing, and typing indicators.",
-    tech: ["React", "Socket.io", "Express", "Redis"],
+      "Live weather app with forecasts, maps, and beautiful data visualization.",
+    tech: ["JavaScript", "OpenWeather", "Chart.js"],
     gradient: "from-orange-500 to-red-500",
-    github: "https://github.com/RashikTimalsina/ai-chat-assistant",
+    github: "https://github.com/RashikTimalsina/WeatherApp",
     demo: "#",
   },
 ];
