@@ -103,7 +103,7 @@ const Resume = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="w-full max-w-[480px] mx-auto lg:max-w-none lg:w-auto lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:self-center p-2 lg:p-3 rounded-[14px] lg:rounded-2xl border border-border bg-card"
           >
-            <div className="rounded-[6px] lg:rounded-[8px] border border-border bg-white overflow-hidden">
+            <div className="rounded-[6px] lg:rounded-[8px] overflow-hidden">
               <ResumeContent className="w-full h-auto lg:w-auto lg:h-[min(600px,calc(100svh-190px))]" />
             </div>
           </motion.div>
@@ -141,7 +141,7 @@ const Resume = () => {
       {/* AnimatePresence enables exit animation when modal closes */}
       <AnimatePresence>
         {open && (
-          // Backdrop — clicking it closes modal
+          // Backdrop - clicking it closes modal
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -150,7 +150,7 @@ const Resume = () => {
             className="fixed inset-0 z-[120] bg-black/70 flex items-center justify-center p-4"
             onClick={() => setOpen(false)}
           >
-            {/* Modal card — stopPropagation prevents backdrop click from firing */}
+            {/* Modal card - stopPropagation prevents backdrop click from firing */}
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -162,7 +162,7 @@ const Resume = () => {
               {/* Modal header */}
               <div className="flex items-center justify-between px-5 py-3 border-b border-border">
                 <h3 className="text-base md:text-lg font-bold tracking-[-0.02em]">
-                  Rashik Timalsina — Resume
+                  Rashik Timalsina - Resume
                 </h3>
                 <div className="flex items-center gap-2">
                   {/* Download button inside modal */}
@@ -185,11 +185,11 @@ const Resume = () => {
                 </div>
               </div>
 
-              {/* Modal body — scrollable if resume is long */}
+              {/* Modal body - scrollable if resume is long */}
               <div className="p-4 md:p-6 overflow-auto flex items-start justify-center bg-background">
                 <div className="w-full max-w-lg">
-                  {/* Shows full resume image in modal — same component, same fallback */}
-                  <ResumeContent className="w-full max-h-[70vh] rounded-[8px] border border-border bg-white" />
+                  {/* Shows full resume image in modal  same component, same fallback */}
+                  <ResumeContent className="w-full max-h-[70vh] rounded-[8px]" />
                 </div>
               </div>
             </motion.div>
