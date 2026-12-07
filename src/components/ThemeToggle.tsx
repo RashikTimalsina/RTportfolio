@@ -10,30 +10,31 @@ const ThemeToggle = () => {
     <button
       onClick={toggleTheme}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="relative w-10 h-10 rounded-xl flex items-center justify-center border border-border bg-secondary/50 hover:bg-secondary transition-colors overflow-hidden"
+      className="relative w-11 h-11 rounded-[10px] flex items-center justify-center border border-border bg-transparent text-foreground hover:bg-secondary transition-colors overflow-hidden"
     >
+      {/* Shows the mode you can switch to: moon in light mode, sun in dark mode */}
       <AnimatePresence mode="wait" initial={false}>
         {isDark ? (
           <motion.span
-            key="moon"
-            initial={{ y: -20, opacity: 0, rotate: -90 }}
-            animate={{ y: 0, opacity: 1, rotate: 0 }}
-            exit={{ y: 20, opacity: 0, rotate: 90 }}
-            transition={{ duration: 0.25 }}
+            key="sun"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
             className="absolute"
           >
-            <Moon size={18} className="text-foreground" />
+            <Sun size={18} />
           </motion.span>
         ) : (
           <motion.span
-            key="sun"
-            initial={{ y: -20, opacity: 0, rotate: -90 }}
-            animate={{ y: 0, opacity: 1, rotate: 0 }}
-            exit={{ y: 20, opacity: 0, rotate: 90 }}
-            transition={{ duration: 0.25 }}
+            key="moon"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
             className="absolute"
           >
-            <Sun size={18} className="text-foreground" />
+            <Moon size={18} />
           </motion.span>
         )}
       </AnimatePresence>

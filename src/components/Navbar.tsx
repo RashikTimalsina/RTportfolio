@@ -33,7 +33,7 @@ const Navbar = () => {
       if (!el) return;
       const obs = new IntersectionObserver(
         ([entry]) => entry.isIntersecting && setActive(l.href),
-        { rootMargin: "-40% 0px -55% 0px" }
+        { rootMargin: "-40% 0px -55% 0px" },
       );
       obs.observe(el);
       observers.push(obs);
@@ -47,64 +47,66 @@ const Navbar = () => {
   };
 
   return (
-    <motion.nav
-      initial={{ y: -80 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "py-3 bg-background/90 backdrop-blur-xl border-b border-border" : "py-5 bg-transparent"
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 bg-background border-b transition-colors duration-300 ${
+        scrolled ? "border-border-strong" : "border-border"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      {/* Bar: 69px on mobile (same as original + artifact), 73px (--nav-h) from md up */}
+      <div className="max-w-[1200px] mx-auto px-5 md:px-[clamp(20px,4vw,48px)] py-3 md:py-3.5 flex items-center justify-between gap-6">
         <button
           onClick={() => scrollTo("home")}
-          className="relative w-11 h-11 rounded-xl gradient-border flex items-center justify-center font-bold text-lg tracking-tight"
+          className="flex items-center gap-3 text-foreground"
           aria-label="Home"
         >
-          <span className="gradient-text">RT</span>
+          <span className="w-11 h-11 md:w-10 md:h-10 rounded-[10px] bg-foreground text-background flex items-center justify-center font-extrabold text-base md:text-[15px] tracking-[-0.02em]">
+            RT
+          </span>
+          <span className="hidden lg:inline font-bold text-base tracking-[-0.01em]">
+            Rashik Timalsina
+          </span>
         </button>
 
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden md:flex items-center gap-5 lg:gap-7">
           {links.map((l) => (
             <button
               key={l.href}
               onClick={() => scrollTo(l.href)}
-              className={`relative px-4 py-2 text-sm font-medium transition-colors rounded-lg ${
-                active === l.href ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+              className={`py-2 text-[15px] font-medium transition-colors ${
+                active === l.href
+                  ? "text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {l.name}
-              {active === l.href && (
-                <motion.span
-                  layoutId="activeNav"
-                  className="absolute inset-0 rounded-lg bg-foreground/[0.06] -z-10"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-              )}
             </button>
           ))}
         </div>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-2.5">
           <ThemeToggle />
           <a
             href={HIRE_ME_HREF}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative px-5 py-2.5 rounded-xl gradient-border text-sm font-semibold hover:shadow-glow transition-shadow"
+            className="px-5 py-[11px] rounded-[10px] bg-primary text-primary-foreground text-[15px] font-semibold leading-[1.45] hover:bg-primary/90 transition-colors"
           >
-            <span className="gradient-text">Hire Me</span>
+            Hire Me
           </a>
         </div>
 
         <div className="flex md:hidden items-center gap-2">
           <ThemeToggle />
           <button
-            className="p-2 text-foreground"
+            className={`w-11 h-11 rounded-[10px] border flex items-center justify-center transition-colors ${
+              open
+                ? "bg-foreground border-foreground text-background"
+                : "border-border text-foreground hover:bg-secondary"
+            }`}
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
           >
-            {open ? <X size={24} /> : <Menu size={24} />}
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
@@ -112,38 +114,46 @@ const Navbar = () => {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, x: "100%" }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
-            transition={{ type: "tween", duration: 0.3 }}
-            className="md:hidden fixed top-[68px] right-0 bottom-0 w-72 bg-card/95 backdrop-blur-xl border-l border-border p-6 flex flex-col gap-2"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden fixed top-[69px] inset-x-0 bottom-0 bg-background flex flex-col overflow-y-auto overscroll-contain"
           >
-            {links.map((l) => (
-              <button
-                key={l.href}
-                onClick={() => scrollTo(l.href)}
-                className={`text-left px-4 py-3 rounded-xl transition-colors ${
-                  active === l.href
-                    ? "bg-primary/10 text-foreground"
-                    : "text-muted-foreground hover:bg-foreground/5"
-                }`}
+            <div className="flex flex-col px-5 pt-4">
+              {links.map((l) => (
+                <button
+                  key={l.href}
+                  onClick={() => scrollTo(l.href)}
+                  className="flex items-center justify-between py-[18px] border-b border-border text-left text-[26px] font-bold leading-tight tracking-[-0.03em] text-foreground"
+                >
+                  {l.name}
+                  {active === l.href && (
+                    <span className="font-mono text-xs font-normal tracking-normal text-primary-text">
+                      you are here
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+            <div className="mt-auto px-5 pt-5 pb-8 flex flex-col gap-3.5">
+              <a
+                href={HIRE_ME_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="flex items-center justify-center px-5 py-[15px] rounded-[10px] bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
               >
-                {l.name}
-              </button>
-            ))}
-            <a
-              href={HIRE_ME_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
-              className="mt-4 px-5 py-3 rounded-xl gradient-bg font-semibold text-primary-foreground text-center"
-            >
-              Hire Me
-            </a>
+                Hire Me
+              </a>
+              <p className="text-center text-[13px] text-muted-foreground">
+                rashiktimalsina505@gmail.com
+              </p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </nav>
   );
 };
 
