@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Github } from "lucide-react";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
 // Text, tags and tech follow the approved artifact.
 // `demo` is kept: a "Live" link appears automatically once a real URL replaces "#".
@@ -66,8 +67,86 @@ const projects = [
   },
 ];
 
+// The first three are shown under "Featured Projects", the rest under "Other Projects"
+const featured = projects.slice(0, 3);
+const other = projects.slice(3);
+
 const linkClass =
-  "inline-flex items-center gap-1.5 md:gap-1.5 text-foreground font-semibold text-[15px] md:text-sm underline-offset-4 hover:underline";
+  "inline-flex items-center gap-1.5 text-foreground font-semibold text-[15px] md:text-sm underline-offset-4 hover:underline";
+
+const tabClass =
+  "-mb-px rounded-none border-b-2 border-transparent bg-transparent px-0 pt-0 pb-3 text-[15px] md:text-base font-semibold text-muted-foreground shadow-none hover:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none";
+
+const ProjectGrid = ({ items }: { items: typeof projects }) => (
+  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {items.map((p, i) => (
+      <motion.article
+        key={p.title}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, delay: i * 0.05 }}
+        className="flex flex-col rounded-[14px] border border-border bg-card overflow-hidden hover:border-border-strong transition-colors"
+      >
+        <div className="flex flex-col flex-grow gap-3 p-5 md:p-6">
+          <div className="flex items-baseline justify-between gap-3">
+            <h3 className="text-xl font-bold tracking-[-0.03em] leading-tight">
+              {p.title}
+            </h3>
+            <span className="shrink-0 font-mono text-xs text-primary-text">
+              {p.tag}
+            </span>
+          </div>
+          <p className="flex-grow text-[15px] leading-[1.6] text-muted-foreground">
+            {p.description}
+          </p>
+          <ul className="flex flex-wrap gap-1.5 pt-1">
+            {p.tech.map((t) => (
+              <li
+                key={t}
+                className="px-2.5 py-[3px] rounded-[6px] border border-border font-mono text-xs text-muted-foreground"
+              >
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Footer: repo path + links */}
+        <div className="flex items-center justify-between gap-3 px-5 md:px-6 py-3 border-t border-border bg-background">
+          <span className="min-w-0 truncate font-mono text-xs text-muted-foreground">
+            {p.path.split("/").pop()}
+          </span>
+          <div className="flex shrink-0 items-center gap-4">
+            <a
+              href={p.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${p.title} GitHub repository`}
+              className={linkClass}
+            >
+              <Github size={16} aria-hidden="true" className="hidden md:block" />
+              <span className="md:hidden">View source</span>
+              <span className="hidden md:inline">Code</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            {/* Only shows live demo link if demo URL is not "#" */}
+            {p.demo !== "#" && (
+              <a
+                href={p.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${p.title} live demo`}
+                className={linkClass}
+              >
+                Live <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </motion.article>
+    ))}
+  </div>
+);
 
 const Projects = () => {
   return (
@@ -83,10 +162,10 @@ const Projects = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="mb-7 md:mb-10 flex flex-col items-center gap-2 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-x-10 md:gap-y-3"
+            className="mb-6 md:mb-8 flex flex-col items-center gap-2 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-x-10 md:gap-y-3"
           >
             <h2 className="text-center md:text-left font-extrabold text-[34px] md:text-[clamp(36px,4vw,48px)] leading-[1.1] md:leading-[1.05] tracking-[-0.04em]">
-              Featured Projects
+              My Projects
             </h2>
             <a
               href="https://github.com/RashikTimalsina"
@@ -98,77 +177,22 @@ const Projects = () => {
             </a>
           </motion.div>
 
-          <div className="flex flex-col gap-4 md:grid md:grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))]">
-            {projects.map((p, i) => (
-              <motion.article
-                key={p.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: (i % 3) * 0.05 }}
-                className="flex flex-col rounded-[14px] border border-border bg-card overflow-hidden hover:border-border-strong transition-colors"
-              >
-                {/* Repo strip */}
-                <div className="flex justify-between items-center gap-2.5 md:gap-3 px-4 md:px-[18px] py-2.5 md:py-[9px] border-b border-border bg-background font-mono text-[11px] md:text-xs text-muted-foreground">
-                  <span className="truncate">{p.path}</span>
-                  <span className="shrink-0 text-primary-text">{p.tag}</span>
-                </div>
-
-                <div className="flex flex-col flex-grow gap-2.5 px-[18px] pt-[18px] pb-5 md:pt-4 md:pb-[18px]">
-                  <h3 className="text-xl font-bold tracking-[-0.03em] leading-tight">
-                    {p.title}
-                  </h3>
-                  <p className="flex-grow text-[15px] leading-[1.55] text-muted-foreground md:line-clamp-3">
-                    {p.description}
-                  </p>
-
-                  <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between md:gap-3">
-                    <ul className="flex flex-wrap gap-1.5">
-                      {p.tech.map((t) => (
-                        <li
-                          key={t}
-                          className="px-[9px] md:px-2.5 py-[3px] rounded-[6px] border border-border font-mono text-[11px] md:text-xs text-muted-foreground"
-                        >
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="flex shrink-0 items-center gap-4 mt-1 pt-2.5 md:mt-0 md:pt-0">
-                      <a
-                        href={p.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${p.title} GitHub repository`}
-                        className={linkClass}
-                      >
-                        <Github
-                          size={16}
-                          aria-hidden="true"
-                          className="hidden md:block"
-                        />
-                        <span className="md:hidden">View source</span>
-                        <span className="hidden md:inline">Code</span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                      {/* Only shows live demo link if demo URL is not "#" */}
-                      {p.demo !== "#" && (
-                        <a
-                          href={p.demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${p.title} live demo`}
-                          className={linkClass}
-                        >
-                          Live <span aria-hidden="true">↗</span>
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
+          <Tabs defaultValue="featured">
+            <TabsList className="flex h-auto w-full justify-start gap-6 md:gap-8 rounded-none border-b border-border bg-transparent p-0 mb-6 md:mb-7">
+              <TabsTrigger value="featured" className={tabClass}>
+                Featured Projects
+              </TabsTrigger>
+              <TabsTrigger value="other" className={tabClass}>
+                Other Projects
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="featured" className="mt-0">
+              <ProjectGrid items={featured} />
+            </TabsContent>
+            <TabsContent value="other" className="mt-0">
+              <ProjectGrid items={other} />
+            </TabsContent>
+          </Tabs>
         </div>
       </div>
     </section>
