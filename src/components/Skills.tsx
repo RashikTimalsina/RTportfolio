@@ -1,146 +1,89 @@
 import { motion } from "framer-motion";
-import {
-  Code,
-  Server,
-  Sparkles,
-  Database,
-  Wrench,
-  FileCode,
-  Atom,
-  Palette,
-  Box,
-  Cloud,
-  GitBranch,
-  Terminal,
-} from "lucide-react";
 
+// Order and items follow the approved artifact (Backend first, Spring Security added)
 const groups = [
   {
-    label: "Frontend",
-    icon: Code,
-    skills: [
-      { name: "React", icon: Atom },
-      { name: "TypeScript", icon: FileCode },
-      { name: "Tailwind CSS", icon: Palette },
-      { name: "HTML5", icon: Code },
-      { name: "CSS3", icon: Palette },
-    ],
-  },
-  {
     label: "Backend",
-    icon: Server,
     skills: [
-      { name: "Java", icon: FileCode },
-      { name: "Spring Boot", icon: Server },
-      { name: "Spring MVC", icon: Server },
-      { name: "Hibernate", icon: Database },
-      { name: "REST APIs", icon: Box },
-      { name: "Maven", icon: Wrench },
+      "Java",
+      "Spring Boot",
+      "Spring MVC",
+      "Spring Security",
+      "Hibernate",
+      "REST APIs",
+      "Maven",
     ],
   },
   {
     label: "Database",
-    icon: Database,
-    skills: [
-      { name: "PostgreSQL", icon: Database },
-      { name: "MySQL", icon: Database },
-      { name: "MongoDB", icon: Database },
-      { name: "Redis", icon: Database },
-    ],
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis"],
+  },
+  {
+    label: "Frontend",
+    skills: ["React", "TypeScript", "Tailwind CSS", "HTML5", "CSS3"],
   },
   {
     label: "DevOps & Tools",
-    icon: Wrench,
-    skills: [
-      { name: "Git", icon: GitBranch },
-      { name: "GitHub", icon: GitBranch },
-      { name: "Docker", icon: Box },
-      { name: "Vercel", icon: Cloud },
-      { name: "Linux", icon: Terminal },
-      { name: "VS Code", icon: Code },
-    ],
+    skills: ["Git", "GitHub", "Docker", "Vercel", "Linux", "VS Code"],
   },
   {
     label: "Currently Learning",
-    icon: Sparkles,
-    skills: [
-      { name: "AWS", icon: Cloud },
-      { name: "Microservices", icon: Box },
-    ],
+    skills: ["AWS", "Microservices"],
   },
 ];
 
 const Skills = () => {
   return (
-
     <section
       id="skills"
-      className="min-h-screen flex items-center bg-background section-alt"
+      className="section-screen scroll-mt-[69px] md:scroll-mt-[73px]"
     >
-      <div className="max-w-7xl mx-auto w-full section-padding">
-        {/* Section heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl sm:text-5xl font-bold mb-3">
-            My <span className="gradient-text">Tech Stack</span>
-          </h2>
-          <div className="w-20 h-1 gradient-bg rounded-full mx-auto mb-4" />
-          <p className="text-muted-foreground max-w-xl mx-auto">
-            Tools and technologies I use to bring ideas to life.
-          </p>
-        </motion.div>
+      <div className="max-w-[1200px] mx-auto px-5 md:px-[clamp(20px,4vw,48px)]">
+        <div className="border-t border-border py-14 md:py-16">
+          <motion.h2
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mb-7 md:mb-10 text-center md:text-left font-extrabold text-[34px] md:text-[clamp(36px,4vw,48px)] leading-[1.1] md:leading-[1.05] tracking-[-0.04em]"
+          >
+            My Tech Stack
+          </motion.h2>
 
-        {/* Skill groups */}
-        <div className="space-y-7">
-          {groups.map((group, gi) => (
-            <motion.div
-              key={group.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: gi * 0.05 }}
-            >
-              {/* Group label row */}
-              <div className="flex items-center gap-3 mb-3">
-                {/* Category icon badge */}
-                <div className="w-8 h-8 rounded-lg bg-background border border-border flex items-center justify-center text-primary">
-                  <group.icon size={16} />
+          {/* Mobile: stacked groups with 3-col tiles. md+: grid of group cards */}
+          <div className="flex flex-col gap-7 md:grid md:grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] md:gap-5">
+            {groups.map((group, gi) => (
+              <motion.div
+                key={group.label}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: gi * 0.05 }}
+                className="md:p-[26px] md:rounded-[14px] md:border md:border-border md:bg-card"
+              >
+                <div className="flex items-center gap-3 mb-3 md:mb-4">
+                  <h3 className="text-base md:text-lg font-bold tracking-[-0.02em]">
+                    {group.label}
+                  </h3>
+                  <span
+                    aria-hidden="true"
+                    className="flex-1 h-px bg-border md:hidden"
+                  />
                 </div>
-                <h3 className="text-base font-semibold text-foreground">
-                  {group.label}
-                </h3>
-                {/* Horizontal divider line that fades out to the right */}
-                <div className="flex-1 h-px bg-gradient-to-r from-border to-transparent" />
-              </div>
 
-              {/* Skill cards grid */}
-              <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3">
-                {group.skills.map((skill, si) => (
-                  <motion.div
-                    key={skill.name}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.3, delay: si * 0.04 }}
-                    className="group bg-background border border-border rounded-xl p-3 flex flex-col items-center justify-center gap-2 cursor-default hover:border-blue-500/50 hover:-translate-y-0.5 hover:shadow-[0_0_20px_hsl(var(--primary)/0.15)] transition-all"
-                  >
-                    {/* Skill icon with gradient bg */}
-                    <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
-                      <skill.icon size={18} />
-                    </div>
-                    <span className="text-[13px] font-medium text-center leading-tight">
-                      {skill.name}
-                    </span>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+                <ul className="grid grid-cols-3 gap-2 md:flex md:flex-wrap">
+                  {group.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="flex items-center justify-center min-h-[52px] px-1.5 py-2 rounded-[10px] border border-border bg-card text-sm font-medium text-center leading-[1.25] md:min-h-0 md:px-3 md:py-1.5 md:rounded-[8px] md:bg-background md:text-[15px]"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
