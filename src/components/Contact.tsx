@@ -61,116 +61,120 @@ const Contact = () => {
     }
   };
   const inputClass = (field: string) =>
-    `w-full px-4 py-3 rounded-xl bg-secondary/50 border text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 transition-all ${
+    `w-full px-3.5 py-[13px] lg:py-3 rounded-[8px] bg-background border text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 transition-colors ${
       errors[field]
-        ? "border-destructive/60 focus:ring-destructive/30"
-        : "border-border focus:border-primary/50 focus:ring-primary/20"
+        ? "border-destructive focus:ring-destructive/30"
+        : "border-border-strong focus:border-primary focus:ring-primary/20"
     }`;
 
-  return (
-    <section id="contact" className="min-h-screen flex items-center ">
-      <div className="max-w-7xl mx-auto w-full section-padding">
-        {/* Section heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl sm:text-5xl font-bold mb-3">
-            Let's <span className="gradient-text">Work Together</span>
-          </h2>
-          <div className="w-20 h-1 gradient-bg rounded-full mx-auto mb-4" />
-        </motion.div>
+  // Contact rows: icon cards on mobile, label/value rows on desktop
+  const rowClass =
+    "flex items-center gap-3.5 p-3.5 rounded-xl border border-border bg-card lg:p-0 lg:py-4 lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent";
+  const iconClass =
+    "lg:hidden w-10 h-10 shrink-0 rounded-[10px] bg-background flex items-center justify-center text-primary-text";
+  const textClass =
+    "min-w-0 flex-1 lg:flex lg:flex-wrap lg:items-baseline lg:justify-between lg:gap-x-4 lg:gap-y-1";
+  const labelClass = "block text-xs lg:text-[15px] text-muted-foreground";
+  const valueClass =
+    "block font-semibold text-[15px] lg:text-base truncate lg:whitespace-normal lg:break-all";
 
-        {/* Two-column layout: contact info left, form right */}
-        <div className="grid lg:grid-cols-2 gap-10">
-          {/* ── Left column: contact info ── */}
+  return (
+    <section
+      id="contact"
+      // md+: one screen minus the navbar and the 72px footer, so both fit together
+      className="md:min-h-[calc(100svh-var(--nav-h)-72px)] scroll-mt-[69px] md:scroll-mt-[73px]"
+    >
+      <div className="max-w-[1200px] mx-auto px-5 md:px-[clamp(20px,4vw,48px)]">
+        <div className="border-t border-border py-14 lg:py-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-20">
+          {/* ── Left column: heading, intro, contact info ── */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
+            className="text-center lg:text-left"
           >
-            <h3 className="text-2xl sm:text-3xl font-bold mb-4">
-              Have a project in mind?
-            </h3>
-            <p className="text-muted-foreground mb-8 leading-relaxed">
-              I'd love to help bring it to life. Whether you need a complete
-              product, a redesign, or technical consulting — let's chat.
+            <h2 className="mb-3 lg:mb-4 font-extrabold lg:whitespace-nowrap text-[34px] lg:text-[clamp(36px,4vw,48px)] leading-[1.1] lg:leading-[1.05] tracking-[-0.04em]">
+              Let's Work Together
+            </h2>
+            <p className="mb-7 lg:mb-8 max-w-[440px] mx-auto lg:mx-0 text-[15px] lg:text-base text-muted-foreground">
+              I'm looking for backend or full stack internships. If you have a
+              role, a question, or just want to say hi, send me a message.
             </p>
 
-            <div className="space-y-4 mb-8">
-              {/* Email — clickable mailto link */}
+            <div className="flex flex-col gap-2.5 mb-4 lg:mb-0 lg:gap-0 lg:border-t lg:border-border text-left">
+              {/* Email - clickable mailto link */}
               <a
                 href="mailto:rashiktimalsina505@gmail.com"
-                className="flex items-center gap-4 p-4 rounded-2xl bg-secondary/50 border border-border hover:border-primary/40 transition-colors group"
+                className={`${rowClass} text-foreground hover:border-border-strong transition-colors`}
               >
-                <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                <span aria-hidden="true" className={iconClass}>
                   <Mail size={18} />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs text-muted-foreground">Email</div>
-                  {/* truncate prevents long email from overflowing on small screens */}
-                  <div className="font-medium truncate">
+                </span>
+                <span className={textClass}>
+                  <span className={labelClass}>Email</span>
+                  <span className={valueClass}>
                     rashiktimalsina505@gmail.com
-                  </div>
-                </div>
+                  </span>
+                </span>
               </a>
 
-              {/* Location — not clickable, just informational */}
-              <div className="flex items-center gap-4 p-4 rounded-2xl bg-secondary/50 border border-border">
-                <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+              {/* Location - not clickable, just informational */}
+              <div className={rowClass}>
+                <span aria-hidden="true" className={iconClass}>
                   <MapPin size={18} />
-                </div>
-                <div>
-                  <div className="text-xs text-muted-foreground">Location</div>
-                  <div className="font-medium">Kathmandu, Nepal</div>
-                </div>
+                </span>
+                <span className={textClass}>
+                  <span className={labelClass}>Location</span>
+                  <span className={valueClass}>Kathmandu, Nepal</span>
+                </span>
               </div>
 
-              {/* LinkedIn — update href with your real profile URL */}
+              {/* LinkedIn */}
               <a
                 href="https://www.linkedin.com/in/rashik-timalsina-2757482a5/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 p-4 rounded-2xl bg-secondary/50 border border-border hover:border-primary/40 transition-colors group"
+                className={`${rowClass} text-foreground hover:border-border-strong transition-colors`}
               >
-                <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                <span aria-hidden="true" className={iconClass}>
                   <Linkedin size={18} />
-                </div>
-                <div>
-                  <div className="text-xs text-muted-foreground">LinkedIn</div>
-                  <div className="font-medium">/in/rashiktimalsina</div>
-                </div>
+                </span>
+                <span className={textClass}>
+                  <span className={labelClass}>LinkedIn</span>
+                  <span className={valueClass}>Rashik Timalsina ↗</span>
+                </span>
               </a>
             </div>
 
-            {/* Response time badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/50 border border-border text-sm">
-              <Clock size={14} className="text-green-500" />
-              <span className="text-muted-foreground">
-                Typically responds within
+            {/* Response time: pill on mobile, plain line on desktop */}
+            <p className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-border bg-card text-sm text-muted-foreground lg:flex lg:mt-5 lg:p-0 lg:rounded-none lg:border-0 lg:bg-transparent lg:text-[15px]">
+              <Clock size={15} aria-hidden="true" className="text-success" />
+              <span>
+                Typically responds within{" "}
+                <strong className="font-semibold text-foreground">
+                  24 hours
+                </strong>
               </span>
-              <span className="font-semibold">24 hours</span>
-            </div>
+            </p>
           </motion.div>
 
           {/* ── Right column: contact form ── */}
-          {/* CHANGED: removed `glass-strong` — now bg-secondary/30 with real border */}
           <motion.form
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="bg-secondary/30 border border-border rounded-2xl p-6 sm:p-8 space-y-4"
-            noValidate // disables browser's built-in validation UI — we handle it ourselves
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="grid gap-4 md:grid-cols-2 self-start p-5 lg:p-7 rounded-[14px] lg:rounded-2xl border border-border bg-card"
+            noValidate // disables browser's built-in validation UI - we handle it ourselves
           >
             {/* Name field */}
             <div>
-              <label htmlFor="name" className="block text-sm font-medium mb-2">
+              <label
+                htmlFor="name"
+                className="block mb-1.5 text-[15px] font-semibold"
+              >
                 Name
               </label>
               <input
@@ -183,13 +187,16 @@ const Contact = () => {
               />
               {/* Inline error message shown below field if validation fails */}
               {errors.name && (
-                <p className="text-xs text-destructive mt-1.5">{errors.name}</p>
+                <p className="text-sm text-destructive mt-1.5">{errors.name}</p>
               )}
             </div>
 
             {/* Email field */}
             <div>
-              <label htmlFor="email" className="block text-sm font-medium mb-2">
+              <label
+                htmlFor="email"
+                className="block mb-1.5 text-[15px] font-semibold"
+              >
                 Email
               </label>
               <input
@@ -201,17 +208,17 @@ const Contact = () => {
                 placeholder="you@example.com"
               />
               {errors.email && (
-                <p className="text-xs text-destructive mt-1.5">
+                <p className="text-sm text-destructive mt-1.5">
                   {errors.email}
                 </p>
               )}
             </div>
 
-            {/* Subject field — optional, no validation */}
-            <div>
+            {/* Subject field - optional, no validation */}
+            <div className="md:col-span-2">
               <label
                 htmlFor="subject"
-                className="block text-sm font-medium mb-2"
+                className="block mb-1.5 text-[15px] font-semibold"
               >
                 Subject
               </label>
@@ -226,10 +233,10 @@ const Contact = () => {
             </div>
 
             {/* Message textarea */}
-            <div>
+            <div className="md:col-span-2">
               <label
                 htmlFor="message"
-                className="block text-sm font-medium mb-2"
+                className="block mb-1.5 text-[15px] font-semibold"
               >
                 Message
               </label>
@@ -240,10 +247,10 @@ const Contact = () => {
                 rows={5}
                 maxLength={1000}
                 className={`${inputClass("message")} resize-none`}
-                placeholder="Tell me about your project..."
+                placeholder="Write your message here"
               />
               {errors.message && (
-                <p className="text-xs text-destructive mt-1.5">
+                <p className="text-sm text-destructive mt-1.5">
                   {errors.message}
                 </p>
               )}
@@ -254,17 +261,17 @@ const Contact = () => {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl gradient-bg text-primary-foreground font-semibold shadow-glow hover:shadow-glow-strong transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+              className="md:col-span-2 w-full inline-flex items-center justify-center gap-2 px-5 py-[15px] rounded-[10px] bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {status === "loading" ? (
                 <>
-                  {/* Spinner ring — border-t creates the spinning arc */}
+                  {/* Spinner ring - border-t creates the spinning arc */}
                   <span className="w-4 h-4 border-2 border-primary-foreground/40 border-t-primary-foreground rounded-full animate-spin" />
                   Sending...
                 </>
               ) : (
                 <>
-                  <Send size={16} />
+                  <Send size={16} aria-hidden="true" />
                   Send Message
                 </>
               )}
@@ -272,16 +279,16 @@ const Contact = () => {
 
             {/* Success feedback */}
             {status === "success" && (
-              <div className="flex items-center gap-2 p-3 rounded-xl bg-green-500/10 border border-green-500/30 text-green-600 dark:text-green-400 text-sm">
-                <CheckCircle2 size={16} />
+              <div className="md:col-span-2 flex items-center gap-2 p-3 rounded-[10px] bg-green-500/10 border border-green-500/30 text-green-700 dark:text-green-400 text-sm">
+                <CheckCircle2 size={16} aria-hidden="true" />
                 Message sent! I'll get back to you within 24 hours.
               </div>
             )}
 
             {/* Error feedback */}
             {status === "error" && (
-              <div className="flex items-center gap-2 p-3 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-sm">
-                <AlertCircle size={16} />
+              <div className="md:col-span-2 flex items-center gap-2 p-3 rounded-[10px] bg-destructive/10 border border-destructive/30 text-destructive text-sm">
+                <AlertCircle size={16} aria-hidden="true" />
                 Something went wrong. Please email me directly.
               </div>
             )}
