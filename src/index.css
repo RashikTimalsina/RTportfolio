@@ -162,35 +162,12 @@
     }
   }
 
-  .section-padding {
-    @apply py-16 md:py-24 px-4 sm:px-6 lg:px-8;
-  }
-
   /*
-   * Legacy classes still used by components that are not restyled yet.
-   * Neutralised here (no gradients, glows or blur); removed in Stage 9.
+   * Legacy classes still used by src/pages/Index.tsx (loader text and section wrappers).
+   * Kept neutral: no gradients, glows or blur.
    */
-  .glass,
-  .glass-strong {
-    @apply bg-card border border-border;
-  }
-
   .gradient-text {
     color: hsl(var(--accent-text));
-  }
-
-  .gradient-bg {
-    background: hsl(var(--primary));
-  }
-
-  .gradient-border {
-    position: relative;
-    background: hsl(var(--background));
-    border: 1px solid hsl(var(--border-strong));
-  }
-
-  .glow {
-    box-shadow: none;
   }
 
   .section-alt {

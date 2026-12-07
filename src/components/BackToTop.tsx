@@ -24,9 +24,9 @@ const BackToTop = () => {
           transition={{ duration: 0.25 }}
           onClick={scrollTop}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-primary text-primary-foreground shadow-lg hover:shadow-glow flex items-center justify-center transition-shadow"
+          className="fixed bottom-5 right-5 md:bottom-6 md:right-6 z-50 w-11 h-11 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 flex items-center justify-center transition-colors"
         >
-          <ArrowUp size={20} />
+          <ArrowUp size={20} aria-hidden="true" />
         </motion.button>
       )}
     </AnimatePresence>
