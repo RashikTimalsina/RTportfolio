@@ -4,49 +4,10 @@ import {
   Github,
   Linkedin,
   Mail,
-  ArrowRight,
   Download,
   ArrowDown,
+  MapPin,
 } from "lucide-react";
-
-const roles = [
-  "Full Stack Java Developer",
-  "React Developer",
-  "Spring Boot Developer",
-  "Backend Engineer",
-];
-
-const Typewriter = () => {
-  const [idx, setIdx] = useState(0);
-  const [text, setText] = useState("");
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    const current = roles[idx];
-    const speed = deleting ? 40 : 90;
-    const t = setTimeout(() => {
-      if (!deleting) {
-        setText(current.slice(0, text.length + 1));
-        if (text.length + 1 === current.length)
-          setTimeout(() => setDeleting(true), 1400);
-      } else {
-        setText(current.slice(0, text.length - 1));
-        if (text.length - 1 === 0) {
-          setDeleting(false);
-          setIdx((idx + 1) % roles.length);
-        }
-      }
-    }, speed);
-    return () => clearTimeout(t);
-  }, [text, deleting, idx]);
-
-  return (
-    <span className="gradient-text">
-      {text}
-      <span className="inline-block w-[2px] h-[1em] bg-primary ml-1 align-middle animate-pulse" />
-    </span>
-  );
-};
 
 const socials = [
   { icon: Github, href: "https://github.com/RashikTimalsina", label: "GitHub" },
@@ -76,91 +37,94 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className=" relative min-h-screen flex items-center justify-center pt-16"
+      className="relative min-h-screen flex items-center pt-[69px] md:pt-[73px]"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.6 }}
-          className="text-muted-foreground text-lg mb-4 font-medium"
-        >
-          Hi 👋, I'm
-        </motion.p>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.7 }}
-          className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-6"
-        >
-          <span className="gradient-text">Rashik Timalsina</span>
-        </motion.h1>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 h-[1.4em]"
-        >
-          <Typewriter />
-        </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.65, duration: 0.6 }}
-          className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-10"
-        >
-          I build fast, scalable, and beautiful web experiences.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.6 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
-        >
-          <button
-            onClick={() => scrollTo("projects")}
-            className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-xl gradient-bg text-primary-foreground font-semibold shadow-glow hover:shadow-glow-strong transition-all hover:scale-105"
+      <div className="w-full max-w-[1200px] mx-auto px-5 md:px-[clamp(20px,4vw,48px)] pt-10 pb-24 lg:py-14">
+        <div className="flex flex-col items-center text-center lg:flex-row lg:items-center lg:justify-between lg:text-left gap-0 lg:gap-12">
+          {/* ── Text column ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="order-2 lg:order-1 flex-1 min-w-0 flex flex-col items-center lg:items-start"
           >
-            View My Work
-            <ArrowRight
-              size={18}
-              className="group-hover:translate-x-1 transition-transform"
-            />
-          </button>
-          <button
-            onClick={() => scrollTo("resume")}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-border text-foreground font-semibold hover:bg-secondary transition-all"
-          >
-            <Download size={18} />
-            Download Resume
-          </button>
-        </motion.div>
+            <h1 className="mb-4 lg:mb-5 font-extrabold text-[54px] lg:text-[clamp(52px,7.2vw,100px)] leading-[0.98] tracking-[-0.05em]">
+              Rashik
+              <br />
+              Timalsina
+            </h1>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.6 }}
-          className="flex items-center justify-center gap-3"
-        >
-          {socials.map((s) => (
-            <a
-              key={s.label}
-              href={s.href}
-              target={s.href.startsWith("mailto") ? "_self" : "_blank"}
-              rel="noopener noreferrer"
-              aria-label={s.label}
-              className="w-12 h-12 rounded-xl border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/50 hover:bg-secondary transition-all"
-            >
-              <s.icon size={18} />
-            </a>
-          ))}
-        </motion.div>
+            <p className="inline-block mb-[22px] lg:mb-7 px-3.5 pt-[5px] pb-1.5 lg:px-4 lg:pt-1.5 lg:pb-2 rounded-[8px] bg-primary text-primary-foreground font-bold text-[clamp(19px,6vw,22px)] lg:text-[clamp(22px,2.8vw,34px)] leading-[1.25] lg:leading-[1.2] tracking-[-0.03em]">
+              Full Stack Java Developer
+            </p>
+
+            <p className="mb-7 lg:mb-8 max-w-[600px] font-mono text-[15px] lg:text-lg leading-[1.65] lg:leading-[1.6] text-muted-foreground">
+              I build REST APIs with{" "}
+              <span className="text-foreground font-semibold">
+                Java and Spring Boot
+              </span>
+              , and the React apps that use them.
+            </p>
+
+            <div className="w-full lg:w-auto flex flex-col lg:flex-row gap-3 mb-7">
+              <button
+                onClick={() => scrollTo("projects")}
+                className="inline-flex items-center justify-center gap-2 px-5 lg:px-[26px] py-[15px] rounded-[10px] bg-primary text-primary-foreground font-semibold leading-[1.6] hover:bg-primary/90 transition-colors"
+              >
+                View My Work
+                <ArrowDown size={17} aria-hidden="true" />
+              </button>
+              <a
+                href="/resume.pdf"
+                download="Rashik_Timalsina_Resume.pdf"
+                className="inline-flex items-center justify-center gap-2 px-5 lg:px-6 py-3.5 rounded-[10px] border border-border-strong bg-card text-foreground font-semibold leading-[1.6] hover:bg-secondary transition-colors"
+              >
+                <Download size={17} aria-hidden="true" />
+                Download Resume
+              </a>
+            </div>
+
+            <div className="flex flex-col lg:flex-row items-center gap-[18px] lg:gap-x-5 lg:gap-y-2.5 lg:flex-wrap">
+              <div className="flex gap-3 lg:gap-2">
+                {socials.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target={s.href.startsWith("mailto") ? "_self" : "_blank"}
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="w-12 h-12 lg:w-11 lg:h-11 rounded-full border border-border bg-card text-foreground flex items-center justify-center hover:border-border-strong hover:bg-secondary transition-colors"
+                  >
+                    <s.icon size={18} />
+                  </a>
+                ))}
+              </div>
+              <span className="flex items-center gap-1.5 text-sm lg:text-[15px] text-muted-foreground">
+                <MapPin size={16} aria-hidden="true" className="hidden lg:block" />
+                Kathmandu, Nepal
+              </span>
+            </div>
+          </motion.div>
+
+          {/* ── Photo column ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="order-1 lg:order-2 lg:flex-[0_1_440px] flex justify-center mb-8 lg:mb-0"
+          >
+            <div className="w-[220px] lg:w-[min(100%,380px)] aspect-square rounded-full border-[5px] lg:border-[6px] border-primary p-[7px] lg:p-2.5">
+              <img
+                src="/about.jpg"
+                alt="Portrait of Rashik Timalsina"
+                className="block w-full h-full rounded-full object-cover"
+              />
+            </div>
+          </motion.div>
+        </div>
       </div>
-      {/* Thin floating down arrow  */}
+
+      {/* Thin floating down arrow */}
       <AnimatePresence>
         {visible && (
           <motion.button
