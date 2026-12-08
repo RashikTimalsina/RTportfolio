@@ -16,15 +16,41 @@ const groups = [
   },
   {
     label: "Database",
-    skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis"],
+    skills: ["PostgreSQL", "MySQL", "MongoDB"],
   },
   {
     label: "Frontend",
-    skills: ["React", "TypeScript", "Tailwind CSS", "HTML5", "CSS3"],
+    skills: [
+      "React",
+      "Javascript",
+      "TypeScript",
+      "Tailwind CSS",
+      "HTML5",
+      "CSS3",
+    ],
   },
   {
     label: "DevOps & Tools",
-    skills: ["Git", "GitHub", "Docker", "Vercel", "Linux", "VS Code"],
+    skills: [
+      "Git",
+      "GitHub",
+      "Docker",
+      "Postman",
+      "Vercel",
+      "Linux",
+      "VS Code",
+      "Intellij Idea",
+    ],
+  },
+  {
+    label: "Concepts Learned",
+    skills: [
+      "OOP Principles",
+      "SOLID Principles",
+      "Layered Architecture",
+      "ACID Transactions",
+      "Role-based Access Control (RBAC)",
+    ],
   },
   {
     label: "Currently Learning",
