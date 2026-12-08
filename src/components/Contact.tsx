@@ -81,10 +81,10 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      // md+: one screen minus the navbar and the 72px footer, so both fit together
-      className="md:min-h-[calc(100svh-var(--nav-h)-72px)] scroll-mt-[69px] md:scroll-mt-[73px]"
+      // md+: one screen minus the navbar and the 72px footer, so both fit together; content centred vertically
+      className="md:min-h-[calc(100svh-var(--nav-h)-72px)] md:flex md:flex-col md:justify-center scroll-mt-[69px] md:scroll-mt-[73px]"
     >
-      <div className="max-w-[1200px] mx-auto px-5 md:px-[clamp(20px,4vw,48px)]">
+      <div className="w-full max-w-[1200px] mx-auto px-5 md:px-[clamp(20px,4vw,48px)]">
         <div className="border-t border-border py-14 lg:py-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-20">
           {/* ── Left column: heading, intro, contact info ── */}
           <motion.div
