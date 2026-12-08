@@ -9,9 +9,12 @@ const groups = [
       "Spring Boot",
       "Spring MVC",
       "Spring Security",
+      "Spring Data JPA",
       "Hibernate",
       "REST APIs",
       "Maven",
+      "JUnit",
+      "Mockito",
     ],
   },
   {

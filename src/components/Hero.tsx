@@ -141,7 +141,7 @@ const Hero = () => {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            className="absolute bottom-8 inset-x-0 mx-auto w-fit text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
           >
             <ArrowDown size={24} strokeWidth={1.5} />
           </motion.button>
