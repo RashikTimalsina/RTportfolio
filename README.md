@@ -2,7 +2,7 @@
 This is a React-based portfolio website built using Vite. It features a clean and modern design, showcasing projects and skills effectively. The website is responsive and optimized for performance, making it accessible on various devices.
 
 ### Features
-- ** Home Section**: A brief introduction and overview of myself.
+- **Home Section**: A brief introduction and overview of myself.
 - **About Section**: A detailed description of my background, experience, and interests.
 - **Skills Section**: A list of my technical skills and proficiencies.
 - **Projects Section**: A showcase of my recent projects with descriptions and links.
