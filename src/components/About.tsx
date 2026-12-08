@@ -72,7 +72,7 @@ const About = () => {
                 <span className="text-foreground font-semibold">
                   Hi, I'm Rashik.
                 </span>{" "}
-                I'm a full stack Java developer from Kathmandu, Nepal, and I'm
+                I'm a full stack Java developer from Kathmandu, Nepal and I'm
                 studying BCA at TU-affiliated Divya Gyan College.
               </p>
               <p className="mb-4 lg:mb-[18px]">
