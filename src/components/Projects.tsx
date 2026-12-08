@@ -6,12 +6,12 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 // `demo` is kept: a "Live" link appears automatically once a real URL replaces "#".
 const projects = [
   {
-    title: "RTStore",
-    path: "RashikTimalsina/RTStore",
-    tag: "E-commerce",
+    title: "MeroPay",
+    path: "RashikTimalsina/meropay",
+    tag: "Payment",
     description:
-      "An online store with a product catalog, cart, checkout and an admin dashboard. The Spring Boot API is split into clear layers and uses separate ADMIN and USER roles.",
-    tech: ["React", "Spring Boot", "MySQL", "JWT"],
+      "A digital wallet and payment backend built with Spring Boot. Supports JWT authentication, wallet management, peer-to-peer transfers, and wallet top-ups through Khalti payment integration.",
+    tech: ["Spring Boot", "PostgreSQL", "JWT", "Spring Data JPA", "Khalti API"],
     github: "https://github.com/RashikTimalsina/RTStore",
     demo: "#", // ← replace with live URL or remove
   },
@@ -20,49 +20,63 @@ const projects = [
     path: "RashikTimalsina/expense-tracker",
     tag: "Finance",
     description:
-      "An app to keep track of daily spending. Each user signs in with JWT and only sees their own data, and a React dashboard shows spending by category.",
+      "A daily spending tracker with per-user data isolation. Users authenticate with JWT and can only access their own records, and a React dashboard breaks down spending by category.",
     tech: ["React", "Spring Boot", "PostgreSQL", "JWT"],
     github: "https://github.com/RashikTimalsina/expense-tracker",
     demo: "#",
   },
   {
-    title: "Chat Application",
+    title: "ProgChat",
     path: "RashikTimalsina/chat-application",
     tag: "Real-time",
     description:
-      "A chat app with rooms and typing indicators. Messages arrive in real time over WebSockets, and Redis keeps track of active sessions.",
-    tech: ["React", "Spring Boot", "MongoDB", "Redis"],
+      "A real-time chat app with rooms and typing indicators. Built to explore reactive programming with Spring WebFlux and Reactor, including a custom WebSocket chat protocol designed from scratch.",
+    tech: [
+      "React",
+      "Tailwind",
+      "Spring Boot",
+      "MongoDB",
+      "Spring WebFlux",
+      "Docker",
+    ],
     github: "https://github.com/RashikTimalsina/chat-application",
     demo: "#",
   },
   {
-    title: "Portfolio Website",
-    path: "RashikTimalsina/RTportfolio",
-    tag: "Frontend",
+    title: "RTStore",
+    path: "RashikTimalsina/RTStore",
+    tag: "E-Commerce",
     description:
-      "The site you are looking at. Built with React and Tailwind, with a light and a dark theme.",
+      "A full-stack e-commerce application with a Spring Boot backend secured by Spring Security, a MySQL database, and a React frontend.",
+    tech: [
+      "React",
+      "Tailwind",
+      "Spring Boot",
+      "Spring Security",
+      "Hibernate",
+      "MySQL",
+    ],
+    github: "https://github.com/RashikTimalsina/RTStore",
+    demo: "#",
+  },
+  {
+    title: "Musify",
+    path: "RashikTimalsina/musify",
+    tag: "Media",
+    description:
+      "A full-stack music platform with a Spring Boot REST API and a React client. Music data is stored in MongoDB, and audio and image files are hosted on Cloudinary.",
+    tech: ["Spring Boot", "React", "Tailwind", "MongoDB", "Cloudinary"],
+    github: "https://github.com/RashikTimalsina/musify",
+    demo: "#",
+  },
+  {
+    title: "Portfolio",
+    path: "RashikTimalsina/RTportfolio",
+    tag: "Website",
+    description:
+      "My personal portfolio, which is the site you're on now. Built with React, TypeScript, and Tailwind CSS, with light and dark themes and a responsive layout for mobile, tablet, and desktop. ",
     tech: ["React", "TypeScript", "Tailwind"],
     github: "https://github.com/RashikTimalsina/RTportfolio",
-    demo: "#",
-  },
-  {
-    title: "Music MP3 Player",
-    path: "RashikTimalsina/music-mp3-player",
-    tag: "Frontend",
-    description:
-      "A music player with playlists, a simple audio visualizer and a few custom themes.",
-    tech: ["JavaScript", "HTML5 Audio API", "CSS"],
-    github: "https://github.com/RashikTimalsina/music-mp3-player",
-    demo: "#",
-  },
-  {
-    title: "Weather App",
-    path: "RashikTimalsina/WeatherApp",
-    tag: "Frontend",
-    description:
-      "Shows live weather and forecasts, with maps and charts to make the data easy to read.",
-    tech: ["JavaScript", "OpenWeather", "Chart.js"],
-    github: "https://github.com/RashikTimalsina/WeatherApp",
     demo: "#",
   },
 ];
@@ -124,7 +138,11 @@ const ProjectGrid = ({ items }: { items: typeof projects }) => (
               aria-label={`${p.title} GitHub repository`}
               className={linkClass}
             >
-              <Github size={16} aria-hidden="true" className="hidden md:block" />
+              <Github
+                size={16}
+                aria-hidden="true"
+                className="hidden md:block"
+              />
               <span className="md:hidden">View source</span>
               <span className="hidden md:inline">Code</span>
               <span aria-hidden="true">↗</span>
