@@ -155,10 +155,21 @@
 }
 
 @layer components {
-  /* Desktop: a section fills at least one screen below the navbar. Grows with content. */
+  /*
+   * Desktop: a section fills at least one screen below the navbar and grows with content.
+   * Content is centred vertically, so short sections have equal space above and below.
+   */
   @media (min-width: 768px) {
     .section-screen {
       min-height: calc(100svh - var(--nav-h));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Flex would shrink the centred container to its content width; keep it full width. */
+    .section-screen > div {
+      width: 100%;
     }
   }
 
